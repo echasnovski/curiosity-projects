@@ -4,7 +4,7 @@ library(stringr)
 format_percent <- scales::percent_format(accuracy = 0.1)
 
 # A "year-log" file is the result of the following steps:
-# - `git log --format="%h%x09%aN%x09%as%x09%s" --no-merges --since=2025-01-01 --shortstat > year-log`
+# - `git log --format="%h%x09%aN%x09%as%x09%s" --no-merges --since=2026-01-01 --shortstat > year-log`
 # - Inside Neovim execute `:%s/\n\n \ze\d\+ file/\t`
 # - Add column names: hash	author	date	title	shortstat
 df <- read_tsv("year-log") |>
@@ -31,7 +31,7 @@ df |> count(author) |> nrow()
 
 # Top authors (total and without Vim patches) with at least 10 commits
 top_authors <- . %>%
-  mutate(share = format_percent(n / sum(n))) |>
+  mutate(share = format_percent(n / sum(n))) %>%
   filter(n >= 10) %>%
   arrange(desc(n)) %>%
   print(n = Inf)
